@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us — Omni Cargo</title>
-<meta name="description" content="Omni Cargo is a Kenyan cargo company built on the Mombasa–Nairobi corridor — a 2024 Hilux Champ fleet, a tracking number for every load, and one promise: it arrives.">
+<meta name="description" content="Omni Cargo is a Nairobi cargo company — a 2024 Hilux Champ fleet, a price in your inbox before anything is lifted, and one promise: it arrives. Mombasa next.">
 <link rel="canonical" href="https://omnicargo.co.ke/about.html">
 <meta name="theme-color" content="#0A1626">
 <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
@@ -13,11 +13,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omni Cargo">
 <meta property="og:title" content="About Us — Omni Cargo">
-<meta property="og:description" content="Built on the Mombasa–Nairobi corridor. A tracking number for every load.">
+<meta property="og:description" content="Built for Nairobi. A price before we lift, a reference on every load.">
 <meta property="og:url" content="https://omnicargo.co.ke/about.html">
 <meta property="og:image" content="https://omnicargo.co.ke/assets/og/omni-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://omnicargo.co.ke/assets/og/omni-og.png">
+<meta name="twitter:title" content="About Us — Omni Cargo">
+<meta name="twitter:description" content="Built for Nairobi. A price before we lift, a reference on every load.">
 <!-- GA4 placeholder: <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,6 +172,11 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
+.rs-sub{color:var(--text-mute);margin-top:16px;max-width:60ch}
+.area-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.area-chips span,.area-chips a{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--hairline-hi);border-radius:999px;color:var(--text-mute)}
+.area-chips a.next{border-color:var(--accent);color:var(--accent);transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .25s ease;will-change:transform}
+.area-chips a.next:hover{transform:translateY(-2px);background:var(--accent-soft)}
 </style>
 </head>
 <body>
@@ -220,8 +227,8 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   </svg>
   <div class="wrap">
     <div class="eyebrow">About us</div>
-    <h1>Built on the <em>A109.</em></h1>
-    <p class="sub">Omni Cargo exists because moving cargo between Mombasa and Nairobi shouldn't feel like a gamble. We made it a schedule.</p>
+    <h1>Built for <em>Nairobi.</em></h1>
+    <p class="sub">Omni Cargo exists because moving cargo across Nairobi shouldn't feel like a gamble. We made it a price, a window, and a driver who calls ahead.</p>
   </div>
 </section>
 
@@ -229,14 +236,14 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   <div class="wrap">
     <div class="story-split">
       <div class="story-media">
-        <img src="assets/img/savanna-acacia.jpg" alt="Kenyan savanna at sunset along the corridor" width="1200" height="900" loading="lazy">
+        <img src="assets/img/nairobi-market-delivery.jpg" alt="An Omni Cargo delivery at a Nairobi shopfront" width="1200" height="900" loading="lazy">
       </div>
       <div class="story-copy">
         <div class="eyebrow">Our story</div>
         <h2 style="margin-top:14px">Cargo people, <em>not middlemen.</em></h2>
-        <p>Omni Cargo was started by a family that spent years watching traders lose time and money to the corridor — loads split across strangers' lorries, no way to know where anything was, prices that changed at the loading bay.</p>
-        <p>So we built the operation we wished existed: <b>our own fleet of brand-new 2024 Toyota Hilux Champ pickups</b>, our own depots at both ends, a tracking number on every load, and a price that's fixed before anything is lifted.</p>
-        <p>We're new, and that's the point — no legacy shortcuts, no "that's how it's always been done." Just the corridor, run properly.</p>
+        <p>Omni Cargo was started by a family that spent years watching traders lose time and money moving goods around Nairobi — a pickup that never came, a price that doubled at the gate, stock riding on a stranger's lorry with no way to know where it was.</p>
+        <p>So we built the operation we wished existed: <b>our own fleet of brand-new 2024 Toyota Hilux Champ pickups</b>, our own depot in Industrial Area, a reference on every load, and a price that's fixed — and in your inbox — before anything is lifted.</p>
+        <p>We're new, and that's the point — no legacy shortcuts, no "that's how it's always been done." Just Nairobi, run properly. Mombasa is next.</p>
       </div>
     </div>
   </div>
@@ -245,31 +252,11 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
 <section id="route-strip">
   <div class="wrap">
     <div class="eyebrow">Where we run</div>
-    <h2 style="margin-top:14px;font-size:var(--t-h2)">485 km. Six waypoints. <em>Every day.</em></h2>
-    <div class="rs-svg" aria-label="Route map from Mombasa to Nairobi">
-      <svg viewBox="0 0 1000 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="rsGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB347"/></linearGradient></defs>
-        <path class="rs-base" d="M 40 85 C 200 60 300 105 460 85 S 780 60 960 85"/>
-        <path class="rs-line" d="M 40 85 C 200 60 300 105 460 85 S 780 60 960 85"/>
-        <circle class="rs-dot" cx="40" cy="85" r="7"/>
-        <circle class="rs-dot" cx="215" cy="70" r="5"/>
-        <circle class="rs-dot" cx="410" cy="88" r="5"/>
-        <circle class="rs-dot" cx="600" cy="78" r="5"/>
-        <circle class="rs-dot" cx="790" cy="68" r="5"/>
-        <circle class="rs-dot" cx="960" cy="85" r="7"/>
-        <text class="rs-label" x="40" y="115" text-anchor="middle">Mombasa</text>
-        <text class="rs-km" x="40" y="131" text-anchor="middle">0 km</text>
-        <text class="rs-label" x="215" y="47" text-anchor="middle">Mariakani</text>
-        <text class="rs-km" x="215" y="33" text-anchor="middle">36 km</text>
-        <text class="rs-label" x="410" y="118" text-anchor="middle">Voi</text>
-        <text class="rs-km" x="410" y="134" text-anchor="middle">160 km</text>
-        <text class="rs-label" x="600" y="55" text-anchor="middle">Mtito Andei</text>
-        <text class="rs-km" x="600" y="41" text-anchor="middle">290 km</text>
-        <text class="rs-label" x="790" y="45" text-anchor="middle">Machakos</text>
-        <text class="rs-km" x="790" y="31" text-anchor="middle">420 km</text>
-        <text class="rs-label" x="960" y="115" text-anchor="middle">Nairobi</text>
-        <text class="rs-km" x="960" y="131" text-anchor="middle">485 km</text>
-      </svg>
+    <h2 style="margin-top:14px;font-size:var(--t-h2)">All of Nairobi. <em>Every day.</em></h2>
+    <p class="rs-sub">Pickup and delivery anywhere inside the metro — both ends in the list below, or anywhere between them. Outside it? Dispatch replies personally.</p>
+    <div class="area-chips" aria-label="Areas we cover">
+      <span>CBD</span><span>Westlands</span><span>Parklands</span><span>Kilimani</span><span>Lavington</span><span>Karen</span><span>Langata</span><span>Ngong</span><span>Rongai</span><span>Kikuyu</span><span>Limuru</span><span>Ruaka</span><span>Kiambu</span><span>Runda</span><span>Roysambu</span><span>Kasarani</span><span>Thika Road</span><span>Ruiru</span><span>Juja</span><span>Thika</span><span>Eastleigh</span><span>Kariobangi</span><span>Embakasi</span><span>Industrial Area</span><span>South B &amp; C</span><span>Syokimau</span><span>Mlolongo</span><span>Athi River</span><span>Kitengela</span>
+      <a class="next" href="mombasa.html">Mombasa — next ↗</a>
     </div>
   </div>
 </section>
@@ -292,7 +279,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
       <div class="val-card">
         <div class="num">03 · SPEED</div>
         <h3>Hours, not vibes</h3>
-        <p>Under 9 hours on the corridor. Same-day in Nairobi. Quotes in 30 minutes. We put numbers on promises so you can plan around them.</p>
+        <p>Same-day anywhere in Nairobi. A price in your inbox within a minute. A pickup window confirmed in 30. We put numbers on promises so you can plan around them.</p>
       </div>
     </div>
   </div>
@@ -317,7 +304,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         <div class="pf-card">
           <div class="t">ACTIVE SHIPMENT</div>
           <div class="v">OC-2026-10547</div>
-          <span class="pf-chip">IN TRANSIT · MTITO ANDEI</span>
+          <span class="pf-chip">IN TRANSIT · WESTLANDS</span>
           <div class="pf-bar"></div>
         </div>
         <div class="pf-card">
@@ -351,7 +338,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         <img src="assets/logos/omni-symbol-white.svg" alt="" width="34" height="34" loading="lazy">
         <span class="wm">OMNI<small>CARGO</small></span>
       </a>
-      <p>Fast, secure, affordable cargo transportation. Mombasa ↔ Nairobi and anywhere within Nairobi.</p>
+      <p>Fast, secure, affordable cargo transport — anywhere in Nairobi, same day. Mombasa next.</p>
     </div>
     <div class="foot-col">
       <h4>Company</h4>
@@ -366,11 +353,11 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
       <a href="book.html">Book a Shipment</a>
       <a href="pricing.html">Pricing &amp; Quotes</a>
       <a href="app.html">App concept ↗</a>
+      <a href="mombasa.html">Mombasa — coming soon</a>
     </div>
     <div class="foot-col">
       <h4>Reach us</h4>
       <span>Enterprise Road, Industrial Area, Nairobi</span>
-      <span>Shimanzi Road, Shimanzi, Mombasa</span>
       <a href="tel:+254790339935">+254 790 339 935</a>
       <a href="mailto:hello@omnicargo.co.ke">hello@omnicargo.co.ke</a>
       <span>Mon–Sat · 07:00–19:00</span>
@@ -378,7 +365,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   </div>
   <div class="foot-note">
     <span>© 2026 Omni Cargo. All rights reserved.</span>
-    <span>MOMBASA ↔ NAIROBI · <a href="book.html">BOOK A LOAD</a></span>
+    <span>ANYWHERE IN NAIROBI · <a href="book.html">BOOK A LOAD</a></span>
   </div>
 </footer>
 

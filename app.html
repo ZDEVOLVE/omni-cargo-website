@@ -236,7 +236,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
               <div>
                 <div class="tn">OC-2026-10547</div>
-                <div class="route">Shimanzi, MSA → Kariobangi, NBO</div>
+                <div class="route">Industrial Area → Westlands, Nairobi</div>
               </div>
               <span class="chip chip-active">IN TRANSIT</span>
             </div>
@@ -245,7 +245,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
               <svg class="tk" style="left:62%" viewBox="0 0 34 22" fill="none"><rect x="1" y="4" width="21" height="13" rx="3" fill="#FF6B1A"/><path d="M22 8h6l4 5v4h-10V8Z" fill="#FF6B1A"/><circle cx="9" cy="18" r="3" fill="#081020" stroke="#FF6B1A" stroke-width="1.6"/><circle cx="26" cy="18" r="3" fill="#081020" stroke="#FF6B1A" stroke-width="1.6"/></svg>
             </div>
             <div style="display:flex;justify-content:space-between;margin-top:10px">
-              <span class="mono" style="font-size:10px;color:var(--text-faint);letter-spacing:.1em">MTITO ANDEI · 290 KM</span>
+              <span class="mono" style="font-size:10px;color:var(--text-faint);letter-spacing:.1em">UHURU HIGHWAY · 6 KM</span>
               <span class="mono" style="font-size:10px;color:var(--accent);letter-spacing:.1em">ETA 21:40</span>
             </div>
             <button class="a-btn ghost" style="margin-top:14px;padding:11px" data-go="scr-track">View journey</button>
@@ -253,7 +253,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
           <div class="quick">
             <button class="q-tile" data-go="scr-book">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-              <b>Book shipment</b><span>Corridor or Nairobi</span>
+              <b>Book shipment</b><span>Anywhere in Nairobi</span>
             </button>
             <button class="q-tile" data-go="scr-track">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
@@ -281,12 +281,11 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
           <div id="bk1">
             <label class="a-label">Route</label>
             <div class="pillrow" id="bkRoute">
-              <button type="button" class="on">MSA → NBO</button>
-              <button type="button">NBO → MSA</button>
-              <button type="button">Within NBO</button>
+              <button type="button" class="on">Within Nairobi</button>
+              <button type="button" disabled style="opacity:.45;cursor:not-allowed">Mombasa — soon</button>
             </div>
             <label class="a-label" for="bkFrom">Pickup</label>
-            <input class="a-input" id="bkFrom" placeholder="e.g. Shimanzi Road, Mombasa">
+            <input class="a-input" id="bkFrom" placeholder="e.g. Enterprise Road, Industrial Area">
             <label class="a-label" for="bkTo">Delivery</label>
             <input class="a-input" id="bkTo" placeholder="e.g. Kariobangi, Nairobi">
             <div style="margin-top:20px"><button class="a-btn" id="bkNext1">Next — cargo</button></div>
@@ -308,7 +307,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
           <div id="bk3" style="display:none">
             <div class="card">
-              <div class="trow"><span>Route</span><b id="rvRoute">MSA → NBO</b></div>
+              <div class="trow"><span>Route</span><b id="rvRoute">Within Nairobi</b></div>
               <div class="trow"><span>Pickup</span><b id="rvFrom">—</b></div>
               <div class="trow"><span>Delivery</span><b id="rvTo">—</b></div>
               <div class="trow"><span>Cargo</span><b id="rvCargo">—</b></div>
@@ -344,7 +343,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
               <div>
                 <div class="tn mono" style="font-size:15px;font-weight:500">OC-2026-10547</div>
-                <div class="route" style="color:var(--text-mute);font-size:12px;margin-top:2px">Shimanzi → Kariobangi · 6 pieces · ≤500 kg</div>
+                <div class="route" style="color:var(--text-mute);font-size:12px;margin-top:2px">Industrial Area → Westlands · 6 pieces · ≤500 kg</div>
               </div>
               <span class="chip chip-active">IN TRANSIT</span>
             </div>
@@ -357,19 +356,19 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
                 <circle cx="105" cy="36" r="4" fill="#FF6B1A"/>
                 <circle cx="200" cy="36" r="4" fill="#FFB347"/>
                 <circle cx="306" cy="38" r="5" fill="#0F2035" stroke="#5D7590" stroke-width="2"/>
-                <text x="14" y="58" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#5D7590" text-anchor="middle">MSA</text>
-                <text x="105" y="24" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#5D7590" text-anchor="middle">VOI</text>
-                <text x="200" y="22" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#FFB347" text-anchor="middle">MTITO ANDEI</text>
-                <text x="306" y="58" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#5D7590" text-anchor="middle">NBO</text>
+                <text x="14" y="58" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#5D7590" text-anchor="middle">IND. AREA</text>
+                <text x="105" y="24" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#5D7590" text-anchor="middle">CBD</text>
+                <text x="200" y="22" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#FFB347" text-anchor="middle">UHURU HWY</text>
+                <text x="306" y="58" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#5D7590" text-anchor="middle">WESTLANDS</text>
               </svg>
             </div>
           </div>
           <div class="card">
             <ol class="tl-app">
               <li class="done"><span class="dot"></span><span class="ts">FRI 06:39</span><h4>Booked</h4></li>
-              <li class="done"><span class="dot"></span><span class="ts">FRI 09:39</span><h4>Picked up — Shimanzi depot</h4></li>
-              <li class="now"><span class="dot"></span><span class="ts">FRI 10:39</span><h4>In transit — passed Mtito Andei</h4></li>
-              <li class="pending"><span class="dot"></span><span class="ts">— PENDING</span><h4>Arrive Nairobi depot</h4></li>
+              <li class="done"><span class="dot"></span><span class="ts">FRI 09:39</span><h4>Picked up — Industrial Area</h4></li>
+              <li class="now"><span class="dot"></span><span class="ts">FRI 10:39</span><h4>In transit — passed Uhuru Highway</h4></li>
+              <li class="pending"><span class="dot"></span><span class="ts">— PENDING</span><h4>Arriving — Westlands</h4></li>
               <li class="pending"><span class="dot"></span><span class="ts">— PENDING</span><h4>Out for delivery</h4></li>
               <li class="pending"><span class="dot"></span><span class="ts">— PENDING</span><h4>Delivered</h4></li>
             </ol>
@@ -422,7 +421,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
           </div>
           <div class="card loc-card">
             <div class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div><b>Supplier — Shimanzi</b><span>Shimanzi Road, Mombasa</span></div>
+            <div><b>Supplier — Industrial Area</b><span>Enterprise Road, Nairobi</span></div>
           </div>
           <button class="a-btn ghost" style="margin-top:12px;padding:12px">+ Add location</button>
 
@@ -519,8 +518,9 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   if (localStorage.getItem(KEY)) go('scr-home');
 
   /* ---- booking flow ---- */
-  const PRICES = { 'MSA → NBO': ['KES 2,500','KES 4,500','KES 8,500','KES 14,000'], 'NBO → MSA': ['KES 2,500','KES 4,500','KES 8,500','KES 14,000'], 'Within NBO': ['KES 2,000','KES 2,000','KES 3,500','KES 6,500'] };
-  let route = 'MSA → NBO';
+  // Demo prices ≈ the live engine at ~6 km: min KES 2,500 (first 5 km) + 150/km, + load band 0 / 600 / 1,200 / 1,800
+  const PRICES = { 'Within Nairobi': ['KES 2,650','KES 3,250','KES 3,850','KES 4,450'] };
+  let route = 'Within Nairobi';
   document.querySelectorAll('#bkRoute button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#bkRoute button').forEach(x => x.classList.remove('on'));
     b.classList.add('on'); route = b.textContent.trim();

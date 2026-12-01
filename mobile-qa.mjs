@@ -43,7 +43,7 @@ console.log('track chip → result:', resShown ? 'OK' : 'FAIL');
 
 // Book stepper on mobile
 await page.goto('https://zdevolve.github.io/omni-cargo-website/book.html', { waitUntil: 'networkidle0' });
-await page.type('#pickup', 'Shimanzi, Mombasa');
+await page.type('#pickup', 'Industrial Area, Nairobi');
 await page.type('#dropoff', 'Westlands, Nairobi');
 await page.evaluate(() => document.querySelector('[data-next="2"]').click());
 const step2 = await page.evaluate(() => document.querySelector('[data-step="2"]').classList.contains('on'));

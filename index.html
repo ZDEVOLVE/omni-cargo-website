@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni Cargo — Mombasa ↔ Nairobi Cargo Transport | Fast, Secure, Tracked</title>
-<meta name="description" content="Omni Cargo moves medium loose cargo between Mombasa and Nairobi, and anywhere within Nairobi — fast, secure, affordable. Book a shipment, track your cargo, get a quote in minutes.">
-<meta name="keywords" content="cargo transport Kenya, Mombasa Nairobi cargo, pickup cargo Nairobi, loose cargo transporter, cargo tracking Kenya">
+<title>Cargo Transport Anywhere in Nairobi | Omni Cargo</title>
+<meta name="description" content="Same-day pickup-truck cargo transport anywhere in Nairobi. Instant price from KES 2,500, one driver door to door, pay by M-Pesa. Mombasa coming soon.">
+<meta name="keywords" content="cargo transport Nairobi, pickup delivery Nairobi, pickup truck hire Nairobi, goods transport Nairobi, same-day delivery Nairobi, furniture transport Nairobi, Nairobi to Mombasa cargo">
 <link rel="canonical" href="https://omnicargo.co.ke/">
 <meta name="theme-color" content="#0A1626">
 <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
@@ -13,29 +13,47 @@
 <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Omni Cargo">
-<meta property="og:title" content="Omni Cargo — Mombasa ↔ Nairobi. Moved.">
-<meta property="og:description" content="Fast, secure, affordable cargo transportation between Mombasa and Nairobi, and anywhere within Nairobi.">
+<meta property="og:title" content="Omni Cargo — Anywhere in Nairobi. Moved.">
+<meta property="og:description" content="Same-day cargo transport anywhere in Nairobi — instant price from KES 2,500, one driver door to door. Mombasa next.">
 <meta property="og:url" content="https://omnicargo.co.ke/">
 <meta property="og:image" content="https://omnicargo.co.ke/assets/og/omni-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://omnicargo.co.ke/assets/og/omni-og.png">
+<meta name="twitter:title" content="Omni Cargo — Anywhere in Nairobi. Moved.">
+<meta name="twitter:description" content="Same-day cargo transport anywhere in Nairobi — instant price from KES 2,500, one driver door to door. Mombasa next.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MovingCompany",
+  "@id": "https://omnicargo.co.ke/#business",
   "name": "Omni Cargo",
+  "alternateName": "Omni Cargo Nairobi",
   "url": "https://omnicargo.co.ke/",
   "logo": "https://omnicargo.co.ke/assets/favicon/icon-512.png",
   "image": "https://omnicargo.co.ke/assets/og/omni-og.png",
-  "description": "Cargo transportation between Mombasa and Nairobi and within Nairobi — pickup fleet, tracked shipments.",
+  "description": "Same-day pickup-truck cargo transport anywhere in Nairobi — instant price from KES 2,500, one driver door to door. Furniture, shop stock, appliances, market goods. Nairobi ↔ Mombasa coming soon.",
+  "slogan": "Anywhere in Nairobi. Moved.",
   "telephone": "+254790339935",
   "email": "hello@omnicargo.co.ke",
-  "address": [
-    {"@type": "PostalAddress", "streetAddress": "Enterprise Road, Industrial Area", "addressLocality": "Nairobi", "addressCountry": "KE"},
-    {"@type": "PostalAddress", "streetAddress": "Shimanzi Road, Shimanzi", "addressLocality": "Mombasa", "addressCountry": "KE"}
-  ],
+  "priceRange": "KES 2,500+",
+  "currenciesAccepted": "KES",
+  "paymentAccepted": "M-Pesa, Cash, Invoice",
+  "address": {"@type": "PostalAddress", "streetAddress": "Enterprise Road, Industrial Area", "addressLocality": "Nairobi", "addressRegion": "Nairobi County", "addressCountry": "KE"},
   "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "07:00", "closes": "19:00"},
-  "areaServed": ["Mombasa", "Nairobi"]
+  "areaServed": [
+    {"@type": "City", "name": "Nairobi", "sameAs": "https://en.wikipedia.org/wiki/Nairobi"},
+    {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": -1.2864, "longitude": 36.8172}, "geoRadius": "45000"}
+  ],
+  "knowsAbout": ["cargo transport Nairobi", "pickup truck delivery", "furniture and appliance transport", "same-day delivery Nairobi", "business stock runs"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Cargo transport within Nairobi",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Same-day cargo delivery within Nairobi", "serviceType": "Pickup-truck cargo delivery", "areaServed": "Nairobi"}, "priceSpecification": {"@type": "PriceSpecification", "price": "2500", "minPrice": "2500", "priceCurrency": "KES", "description": "Minimum charge — covers the first 5 km door to door, then KES 150 per km"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Furniture, appliance and small-move transport", "serviceType": "Removals and bulky-item transport", "areaServed": "Nairobi"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Recurring business stock runs", "serviceType": "Scheduled business cargo runs", "areaServed": "Nairobi"}}
+    ]
+  }
 }
 </script>
 <!-- GA4 placeholder: <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
@@ -283,6 +301,17 @@ section{position:relative}
 #faq-preview .center-wrap{text-align:center}
 
 /* ============ CTA BAND ============ */
+/* ---- next stop (Mombasa) ---- */
+#next-stop{padding:0 0 var(--sect)}
+.next-card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;background:linear-gradient(135deg,var(--elevated) 0%,var(--surface-2) 100%);border:1px solid var(--hairline);border-radius:22px;padding:clamp(28px,4.5vw,60px);box-shadow:var(--shadow-card)}
+.next-card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 120% at 100% 50%,rgba(255,107,26,.14),transparent 70%);pointer-events:none}
+.next-ring{position:absolute;right:-6%;top:-40%;width:min(46vw,520px);opacity:.07;pointer-events:none}
+.next-copy,.next-cta{position:relative}
+.next-card h2{font-size:var(--t-h2);line-height:1;margin-top:14px}
+.next-card p{color:var(--text-mute);margin-top:16px;max-width:54ch}
+.next-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.next-cta .mono{font-size:11.5px;letter-spacing:.2em;color:var(--text-faint)}
+@media (max-width:860px){.next-card{grid-template-columns:1fr}.next-cta{align-items:flex-start}}
 #cta{padding:var(--sect) 0;text-align:center;overflow:hidden;position:relative}
 #cta .ghost-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(120vw,900px);opacity:.06;pointer-events:none}
 #cta h2{font-size:var(--t-h1);line-height:.95;position:relative}
@@ -407,7 +436,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <div class="hero-bg"><img src="assets/img/hero-port.jpg" alt="" width="1600" height="1000" loading="eager" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="assets/img/nairobi-skyline.jpg" alt="" width="1600" height="1000" loading="eager" fetchpriority="high"></div>
   <div class="hero-mid" aria-hidden="true">
     <svg viewBox="0 0 64 64" fill="none">
       <path d="M 52.67 24.48 A 22 22 0 1 1 39.52 11.33" stroke="#EEF3F9" stroke-width="1.2" stroke-linecap="round"/>
@@ -416,9 +445,9 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
     </svg>
   </div>
   <div class="hero-content">
-    <div class="eyebrow hero-eyebrow">Cargo transport · Kenya</div>
-    <h1>Mombasa to <em>Nairobi.</em> Moved.</h1>
-    <p class="hero-sub">Medium loose cargo across the 485&nbsp;km corridor — and <b>anywhere within Nairobi</b>. A reliable pickup fleet, one point of contact, and a tracking number for every load.</p>
+    <div class="eyebrow hero-eyebrow">Cargo transport · Nairobi</div>
+    <h1>Anywhere in <em>Nairobi.</em> Moved.</h1>
+    <p class="hero-sub">Pickup-truck cargo transport across Nairobi — <b>your price the moment you book</b>, one driver, door to door. Booked by 2&nbsp;PM, delivered today. Next stop: Mombasa.</p>
     <div class="hero-ctas">
       <a class="btn-primary" href="book.html">Book a Shipment</a>
       <a class="btn-ghost" href="pricing.html">Get a Quote</a>
@@ -427,16 +456,16 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   <div class="hero-foot">
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span><b>OC-2026-10547</b> · <i>IN TRANSIT</i> · MTITO ANDEI · ETA 21:40</span>
-        <span><b>OC-2026-10562</b> · <i>OUT FOR DELIVERY</i> · WESTLANDS, NAIROBI</span>
-        <span><b>OC-2026-10553</b> · <i>PICKED UP</i> · SHIMANZI DEPOT, MOMBASA</span>
-        <span><b>OC-2026-10481</b> · <i>DELIVERED</i> · INDUSTRIAL AREA · POD SIGNED</span>
-        <span>NAIROBI ↔ MOMBASA · DAILY DEPARTURES · MON–SAT 07:00–19:00</span>
-        <span><b>OC-2026-10547</b> · <i>IN TRANSIT</i> · MTITO ANDEI · ETA 21:40</span>
-        <span><b>OC-2026-10562</b> · <i>OUT FOR DELIVERY</i> · WESTLANDS, NAIROBI</span>
-        <span><b>OC-2026-10553</b> · <i>PICKED UP</i> · SHIMANZI DEPOT, MOMBASA</span>
-        <span><b>OC-2026-10481</b> · <i>DELIVERED</i> · INDUSTRIAL AREA · POD SIGNED</span>
-        <span>NAIROBI ↔ MOMBASA · DAILY DEPARTURES · MON–SAT 07:00–19:00</span>
+        <span><b>OC-261201-4418</b> · <i>DELIVERED</i> · WESTLANDS · POD SIGNED</span>
+        <span><b>OC-261201-2207</b> · <i>IN TRANSIT</i> · INDUSTRIAL AREA → KARIOBANGI</span>
+        <span><b>OC-261201-9051</b> · <i>PICKED UP</i> · GIKOMBA → KAREN</span>
+        <span><b>OC-261201-3374</b> · <i>OUT FOR DELIVERY</i> · RUIRU → CBD</span>
+        <span>ANYWHERE IN NAIROBI · FROM KES 2,500 · MON–SAT 07:00–19:00</span>
+        <span><b>OC-261201-4418</b> · <i>DELIVERED</i> · WESTLANDS · POD SIGNED</span>
+        <span><b>OC-261201-2207</b> · <i>IN TRANSIT</i> · INDUSTRIAL AREA → KARIOBANGI</span>
+        <span><b>OC-261201-9051</b> · <i>PICKED UP</i> · GIKOMBA → KAREN</span>
+        <span><b>OC-261201-3374</b> · <i>OUT FOR DELIVERY</i> · RUIRU → CBD</span>
+        <span>ANYWHERE IN NAIROBI · FROM KES 2,500 · MON–SAT 07:00–19:00</span>
       </div>
     </div>
   </div>
@@ -446,16 +475,16 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
 <section id="trust">
   <div class="wrap">
     <div class="trust-grid">
-      <div class="stat gs-reveal"><div class="num"><span class="count" data-to="485">485</span><i>KM</i></div><div class="lbl">Corridor · one driver</div></div>
+      <div class="stat gs-reveal"><div class="num"><span class="count" data-to="2500">2,500</span><i>KES</i></div><div class="lbl">From · door to door</div></div>
       <div class="stat gs-reveal"><div class="num"><span class="count" data-to="1200">1,200</span><i>+</i></div><div class="lbl">Loads delivered</div></div>
-      <div class="stat gs-reveal"><div class="num">&lt;<span class="count" data-to="9">9</span><i>HRS</i></div><div class="lbl">Typical corridor transit</div></div>
-      <div class="stat gs-reveal"><div class="num">Same<i>DAY</i></div><div class="lbl">Intra-Nairobi delivery</div></div>
+      <div class="stat gs-reveal"><div class="num">&lt;<span class="count" data-to="1">1</span><i>MIN</i></div><div class="lbl">Your price, by email</div></div>
+      <div class="stat gs-reveal"><div class="num">Same<i>DAY</i></div><div class="lbl">Anywhere in Nairobi</div></div>
     </div>
   </div>
 </section>
 
 <!-- ============ ROUTE NARRATIVE (desktop pinned) ============ -->
-<section id="route" aria-label="The Omni Cargo corridor journey">
+<section id="route" aria-label="The Omni Cargo Nairobi run">
   <div id="route-spacer">
     <div id="route-pin">
       <div class="route-inner">
@@ -474,12 +503,12 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
             <circle class="wp" id="wp4" cx="85" cy="700" r="6"/>
             <circle class="wp" id="wp5" cx="115" cy="920" r="6"/>
             <circle class="wp" id="wp6" cx="100" cy="1140" r="7"/>
-            <text class="wp-label" x="118" y="44">Mombasa</text><text class="wp-km" x="118" y="60">0 km · Shimanzi</text>
-            <text class="wp-label" x="98" y="264">Mariakani</text><text class="wp-km" x="98" y="280">36 km</text>
-            <text class="wp-label" x="138" y="484">Voi</text><text class="wp-km" x="138" y="500">160 km</text>
-            <text class="wp-label" x="103" y="704">Mtito Andei</text><text class="wp-km" x="103" y="720">290 km</text>
-            <text class="wp-label" x="133" y="924">Machakos</text><text class="wp-km" x="133" y="940">420 km</text>
-            <text class="wp-label" x="118" y="1144">Nairobi</text><text class="wp-km" x="118" y="1160">485 km · Industrial Area</text>
+            <text class="wp-label" x="118" y="44">Gikomba</text><text class="wp-km" x="118" y="60">0 km · Pickup at your door</text>
+            <text class="wp-label" x="98" y="264">CBD</text><text class="wp-km" x="98" y="280">2 km</text>
+            <text class="wp-label" x="138" y="484">Upper Hill</text><text class="wp-km" x="138" y="500">5 km</text>
+            <text class="wp-label" x="103" y="704">Kilimani</text><text class="wp-km" x="103" y="720">8 km</text>
+            <text class="wp-label" x="133" y="924">Lavington</text><text class="wp-km" x="133" y="940">12 km</text>
+            <text class="wp-label" x="118" y="1144">Karen</text><text class="wp-km" x="118" y="1160">22 km · Delivered, signed</text>
             <g id="truck">
               <rect x="-13" y="-8" width="26" height="16" rx="4" fill="#FF6B1A"/>
               <rect x="5" y="-5" width="7" height="10" rx="2" fill="#081020" opacity=".55"/>
@@ -488,34 +517,34 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         </div>
         <div class="route-copy">
           <div class="route-head">
-            <div class="eyebrow">The corridor run</div>
+            <div class="eyebrow">The Nairobi run</div>
             <h2 style="margin-top:16px">One load. One driver. <em>No hand-offs.</em></h2>
-            <div class="route-km mono">DISTANCE COVERED — <b><span id="kmCount">0</span> KM</b> / 485 KM</div>
+            <div class="route-km mono">DISTANCE COVERED — <b><span id="kmCount">0</span> KM</b> / 22 KM</div>
           </div>
           <div class="route-cards">
             <article class="route-card rc-first" id="rc1">
-              <div class="ph"><img src="assets/img/depot-loading.jpg" alt="Cargo loaded at the Mombasa depot" width="800" height="500" loading="lazy"></div>
-              <div class="rc-meta"><b>00 · Booked</b><span>Shimanzi, Mombasa</span></div>
-              <h3>Weighed, netted, loaded</h3>
-              <p>Your cargo checks in at our Mombasa depot. It's weighed, photographed, netted down on the pickup bed and issued a tracking number — before we move a metre.</p>
+              <div class="ph"><img src="assets/img/fleet-champ-bed.jpg" alt="Omni Cargo Hilux Champ with the drop-sides open at a Nairobi pickup" width="800" height="500" loading="lazy"></div>
+              <div class="rc-meta"><b>00 · Booked</b><span>Gikomba, Nairobi</span></div>
+              <h3>Picked up at your door</h3>
+              <p>Your price arrived the moment you booked. The crew arrives in the window we confirmed, weighs and photographs the load, and issues your reference — before we move a metre.</p>
             </article>
             <article class="route-card" id="rc2">
-              <div class="ph"><img src="assets/img/route-highway.jpg" alt="Omni Cargo truck on the Mombasa–Nairobi highway" width="800" height="500" loading="lazy"></div>
-              <div class="rc-meta"><b>01 · In transit</b><span>A109 · Voi → Mtito Andei</span></div>
-              <h3>The corridor run</h3>
-              <p>485 km up the A109 with one driver and zero cargo hand-offs. Status pings at Mariakani, Voi, Mtito Andei and Machakos — you'll know where your load is.</p>
+              <div class="ph"><img src="assets/img/securing-strap.jpg" alt="Cargo strapped down on the Champ deck" width="800" height="500" loading="lazy"></div>
+              <div class="rc-meta"><b>01 · Loaded</b><span>Straps · nets · tarp</span></div>
+              <h3>Lashed, tarped, rolling</h3>
+              <p>Netted down on the deck, tarped if the sky says so. One driver, one Champ, zero hand-offs — your cargo never changes vehicles between your door and theirs.</p>
             </article>
             <article class="route-card" id="rc3">
-              <div class="ph"><img src="assets/img/warehouse-aisles.jpg" alt="Nairobi depot arrival" width="800" height="500" loading="lazy"></div>
-              <div class="rc-meta"><b>02 · Arrived</b><span>Industrial Area, Nairobi</span></div>
-              <h3>Depot arrival</h3>
-              <p>Same-day arrival at our Nairobi depot. Cargo is checked against the manifest, restacked and staged for the final leg — or held safely for collection.</p>
+              <div class="ph"><img src="assets/img/nairobi-skyline.jpg" alt="Across Nairobi" width="800" height="500" loading="lazy"></div>
+              <div class="rc-meta"><b>02 · In transit</b><span>Across the city</span></div>
+              <h3>Status on your phone</h3>
+              <p>An SMS at every step — picked up, on the way, arriving. No "where is it?" calls, because dispatch already told you. The driver calls ahead before the gate.</p>
             </article>
             <article class="route-card" id="rc4">
-              <div class="ph"><img src="assets/img/nairobi-skyline.jpg" alt="Delivery across Nairobi" width="800" height="500" loading="lazy"></div>
-              <div class="rc-meta"><b>03 · Delivered</b><span>Anywhere in Nairobi</span></div>
-              <h3>Last mile, signed</h3>
-              <p>Doorstep delivery anywhere in Nairobi with proof of delivery — a name, a signature, a timestamp. You get the SMS before the driver leaves the gate.</p>
+              <div class="ph"><img src="assets/img/nairobi-market-delivery.jpg" alt="Delivery at a Nairobi shopfront" width="800" height="500" loading="lazy"></div>
+              <div class="rc-meta"><b>03 · Delivered</b><span>Karen · same day</span></div>
+              <h3>Signed for, same day</h3>
+              <p>Doorstep delivery anywhere in Nairobi with proof — a name, a signature, a timestamp. Booked by 2 PM, delivered today. The SMS lands before the driver leaves.</p>
             </article>
           </div>
         </div>
@@ -526,41 +555,41 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   <!-- mobile fallback -->
   <div id="route-mobile">
     <div class="wrap">
-      <div class="eyebrow">The corridor run</div>
+      <div class="eyebrow">The Nairobi run</div>
       <h2 style="font-size:var(--t-h2);margin-top:14px">One load. One driver. <em>No hand-offs.</em></h2>
       <div class="m-stage" style="margin-top:44px">
         <div class="m-line"><div class="m-dot"></div><div class="m-conn"></div></div>
         <div class="m-body">
-          <div class="ph"><img src="assets/img/depot-loading.jpg" alt="Cargo loaded at the Mombasa depot" width="800" height="500" loading="lazy"></div>
-          <div class="m-meta"><b>00 · Booked</b> · Shimanzi, Mombasa · 0 km</div>
-          <h3>Weighed, netted, loaded</h3>
-          <p>Cargo checks in at our Mombasa depot — weighed, photographed, netted down and issued a tracking number.</p>
+          <div class="ph"><img src="assets/img/fleet-champ-bed.jpg" alt="Omni Cargo Hilux Champ with the drop-sides open at a Nairobi pickup" width="800" height="500" loading="lazy"></div>
+          <div class="m-meta"><b>00 · Booked</b> · Gikomba · 0 km</div>
+          <h3>Picked up at your door</h3>
+          <p>Your price arrived when you booked. The crew comes in the confirmed window — weighs, photographs, issues your reference.</p>
         </div>
       </div>
       <div class="m-stage">
         <div class="m-line"><div class="m-dot"></div><div class="m-conn"></div></div>
         <div class="m-body">
-          <div class="ph"><img src="assets/img/route-highway.jpg" alt="Truck on the Mombasa–Nairobi highway" width="800" height="500" loading="lazy"></div>
-          <div class="m-meta"><b>01 · In transit</b> · A109 corridor · 290 km</div>
-          <h3>The corridor run</h3>
-          <p>485 km up the A109, one driver, zero hand-offs. Status pings at Mariakani, Voi, Mtito Andei, Machakos.</p>
+          <div class="ph"><img src="assets/img/securing-strap.jpg" alt="Cargo strapped down on the Champ deck" width="800" height="500" loading="lazy"></div>
+          <div class="m-meta"><b>01 · Loaded</b> · straps · nets · tarp</div>
+          <h3>Lashed, tarped, rolling</h3>
+          <p>Netted down on the deck. One driver, one Champ, zero hand-offs between your door and theirs.</p>
         </div>
       </div>
       <div class="m-stage">
         <div class="m-line"><div class="m-dot"></div><div class="m-conn"></div></div>
         <div class="m-body">
-          <div class="ph"><img src="assets/img/warehouse-aisles.jpg" alt="Nairobi depot arrival" width="800" height="500" loading="lazy"></div>
-          <div class="m-meta"><b>02 · Arrived</b> · Industrial Area · 485 km</div>
-          <h3>Depot arrival</h3>
-          <p>Same-day arrival, checked against the manifest and staged for the final leg — or held for collection.</p>
+          <div class="ph"><img src="assets/img/nairobi-skyline.jpg" alt="Across Nairobi" width="800" height="500" loading="lazy"></div>
+          <div class="m-meta"><b>02 · In transit</b> · across the city</div>
+          <h3>Status on your phone</h3>
+          <p>An SMS at every step — picked up, on the way, arriving. The driver calls ahead before the gate.</p>
         </div>
       </div>
       <div class="m-stage">
         <div class="m-line"><div class="m-dot"></div></div>
         <div class="m-body" style="padding-bottom:0">
-          <div class="ph"><img src="assets/img/nairobi-skyline.jpg" alt="Delivery across Nairobi" width="800" height="500" loading="lazy"></div>
-          <div class="m-meta"><b>03 · Delivered</b> · Anywhere in Nairobi</div>
-          <h3>Last mile, signed</h3>
+          <div class="ph"><img src="assets/img/nairobi-market-delivery.jpg" alt="Delivery at a Nairobi shopfront" width="800" height="500" loading="lazy"></div>
+          <div class="m-meta"><b>03 · Delivered</b> · Karen · 22 km · same day</div>
+          <h3>Signed for, same day</h3>
           <p>Doorstep delivery with proof — a name, a signature, a timestamp, and an SMS to confirm it.</p>
         </div>
       </div>
@@ -576,29 +605,29 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         <div class="eyebrow">What we move</div>
         <h2 style="margin-top:14px">Three services. <em>Zero guesswork.</em></h2>
       </div>
-      <p>Medium loose cargo — furniture, stock, appliances, sacks, crates. If it fits a pickup and matters to you, it's our business.</p>
+      <p>Medium loose cargo — furniture, stock, appliances, sacks, crates. If it fits a pickup and it's in Nairobi, it's our business.</p>
     </div>
     <div class="svc-grid">
       <article class="svc-card gs-reveal">
-        <div class="ph"><img src="assets/img/route-highway.jpg" alt="Mombasa to Nairobi corridor service" width="800" height="500" loading="lazy"></div>
-        <div class="svc-body">
-          <div class="mono-tag">MSA ↔ NBO · Daily</div>
-          <h3>Corridor freight</h3>
-          <p>Scheduled runs both directions on the A109. Depot-to-depot or door-to-door, tracked at every waypoint.</p>
-          <a class="arrow-link" href="services.html">Explore corridor freight <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </article>
-      <article class="svc-card gs-reveal">
-        <div class="ph"><img src="assets/img/nairobi-skyline.jpg" alt="Same-day delivery within Nairobi" width="800" height="500" loading="lazy"></div>
+        <div class="ph"><img src="assets/img/nairobi-market-delivery.jpg" alt="Same-day delivery at a Nairobi shopfront" width="800" height="500" loading="lazy"></div>
         <div class="svc-body">
           <div class="mono-tag">Nairobi · Same-day</div>
-          <h3>Intra-Nairobi</h3>
-          <p>Pickup to doorstep anywhere in Nairobi — Industrial Area to Westlands, Gikomba to Karen. Booked by 2 PM, delivered today.</p>
-          <a class="arrow-link" href="services.html">Explore Nairobi delivery <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <h3>Same-day delivery</h3>
+          <p>Pickup to doorstep anywhere in Nairobi — Industrial Area to Westlands, Gikomba to Karen, Ruiru to Kitengela. Booked by 2 PM, delivered today.</p>
+          <a class="arrow-link" href="services.html">Explore same-day delivery <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
       <article class="svc-card gs-reveal">
-        <div class="ph"><img src="assets/img/cargo-tarp.jpg" alt="Regular business cargo runs" width="800" height="500" loading="lazy"></div>
+        <div class="ph"><img src="assets/img/fleet-champ-bed.jpg" alt="Hilux Champ flat deck ready for a furniture move" width="800" height="500" loading="lazy"></div>
+        <div class="svc-body">
+          <div class="mono-tag">Nairobi · Bulky loads</div>
+          <h3>Furniture, appliances &amp; moves</h3>
+          <p>Sofas, fridges, beds, office kit, shop fittings. Wrapped, netted and carried in — one Champ deck to yourself, priced before we lift anything.</p>
+          <a class="arrow-link" href="services.html">Explore bulky moves <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="svc-card gs-reveal">
+        <div class="ph"><img src="assets/img/depot-dawn.jpg" alt="Omni Cargo crew loading the morning business runs" width="800" height="500" loading="lazy"></div>
         <div class="svc-body">
           <div class="mono-tag">Business · Recurring</div>
           <h3>Business runs</h3>
@@ -624,7 +653,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         <div class="how-dot"></div>
         <div class="how-num">STEP 01</div>
         <h3>Book it</h3>
-        <p>Online form or WhatsApp. Tell us what, where from, where to. We confirm price and pickup window within 30 minutes.</p>
+        <p>Online form or WhatsApp. Tell us what, where from, where to. Your price lands in your inbox within a minute; we confirm the pickup window within 30.</p>
       </div>
       <div class="how-step gs-reveal">
         <div class="how-dot"></div>
@@ -659,13 +688,13 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
       <div class="fleet-copy">
         <div class="eyebrow">The fleet</div>
         <h2 style="margin-top:14px">The latest 2024 <em>Hilux Champ.</em></h2>
-        <p>We run the newest 2024 Toyota Hilux Champ models — purpose-built flat-deck pickups with three-way drop-sides, engineered for the most efficient loose-cargo deliveries on the corridor and across Nairobi.</p>
+        <p>We run the newest 2024 Toyota Hilux Champ models — purpose-built flat-deck pickups with three-way drop-sides, engineered for the most efficient loose-cargo deliveries across Nairobi.</p>
         <div class="spec-table">
           <div class="spec-row"><span>Model year</span><b>2024 · LATEST FLEET</b></div>
           <div class="spec-row"><span>Payload capacity</span><b>UP TO 1,000 KG</b></div>
           <div class="spec-row"><span>Load deck</span><b>2.1 M FLAT DECK · 3-WAY DROP-SIDES</b></div>
           <div class="spec-row"><span>Securing</span><b>NETS · STRAPS · TARPS</b></div>
-          <div class="spec-row"><span>Departures</span><b>DAILY · MON–SAT</b></div>
+          <div class="spec-row"><span>Runs</span><b>DAILY · MON–SAT</b></div>
         </div>
         <a class="btn-ghost" href="fleet.html">See the fleet</a>
       </div>
@@ -680,22 +709,26 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
       <div class="price-copy">
         <div class="eyebrow">Pricing</div>
         <h2 style="margin-top:14px">Straight rates. <em>No surprises.</em></h2>
-        <p>Priced by route and weight band, quoted before we load. Request a quote and we respond within 30 minutes, Mon–Sat.</p>
-        <a class="btn-primary" href="pricing.html">Request a Quote</a>
+        <p>Priced by distance and load, locked before we load. From KES 2,500 anywhere in Nairobi — your exact price is in your inbox within a minute of booking.</p>
+        <a class="btn-primary" href="pricing.html">See pricing</a>
       </div>
       <div class="manifest gs-reveal">
-        <div class="m-head"><span>Route manifest</span><span>Pricing</span></div>
+        <div class="m-head"><span>Example runs · door to door</span><span>Price</span></div>
         <div class="m-row">
-          <div class="m-route">Mombasa → Nairobi<small>DEPOT–DEPOT · UP TO 500 KG</small></div>
-          <div class="m-price">30-MIN QUOTE</div>
+          <div class="m-route">CBD → Westlands<small>5 KM · DOCUMENTS, A FEW BOXES</small></div>
+          <div class="m-price">KES 2,500</div>
         </div>
         <div class="m-row">
-          <div class="m-route">Nairobi → Mombasa<small>DEPOT–DEPOT · UP TO 500 KG</small></div>
-          <div class="m-price">30-MIN QUOTE</div>
+          <div class="m-route">Kilimani → Karen<small>12 KM · FRIDGE OR WASHING MACHINE</small></div>
+          <div class="m-price">KES 3,550</div>
         </div>
         <div class="m-row">
-          <div class="m-route">Within Nairobi<small>DOOR–DOOR · SAME DAY</small></div>
-          <div class="m-price">30-MIN QUOTE</div>
+          <div class="m-route">Upper Hill → Lavington<small>7 KM · FULL CHAMP DECK · OFFICE MOVE</small></div>
+          <div class="m-price">KES 4,600</div>
+        </div>
+        <div class="m-row">
+          <div class="m-route">Ruiru → CBD<small>24 KM · SHOP STOCK, 300 KG</small></div>
+          <div class="m-price">KES 5,950</div>
         </div>
       </div>
     </div>
@@ -708,24 +741,25 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
     <div class="sect-head">
       <div>
         <div class="eyebrow">Word on the road</div>
-        <h2 style="margin-top:14px">Traders trust the <em>corridor.</em></h2>
+        <h2 style="margin-top:14px">Nairobi traders <em>trust the run.</em></h2>
       </div>
     </div>
+    <!-- [PLACEHOLDER] testimonials — swap for real customer quotes before launch -->
     <div class="tst-grid">
       <article class="tst-card gs-reveal">
         <div class="quote-mark">"</div>
-        <p>My electronics stock used to take three days and two middlemen. Omni picks up in Mombasa in the morning and it's in my shop the next day — with a tracking number I can actually check.</p>
-        <div class="who"><div class="avatar">JK</div><div><b>James K.</b><span>ELECTRONICS TRADER · NAIROBI</span></div></div>
+        <p>My stock used to wait for whichever pickup guy answered his phone. Omni gives me the price the moment I book, the driver calls before he arrives, and it's in my shop the same afternoon — with a reference I can actually check.</p>
+        <div class="who"><div class="avatar">JK</div><div><b>James K.</b><span>ELECTRONICS TRADER · CBD</span></div></div>
       </article>
       <article class="tst-card gs-reveal">
         <div class="quote-mark">"</div>
         <p>Furniture is the worst cargo — it arrives scratched or it doesn't arrive. These guys net everything down, photograph it, and it shows up like it left. Six months, zero damage.</p>
-        <div class="who"><div class="avatar">AW</div><div><b>Amina W.</b><span>FURNITURE STORE · MOMBASA</span></div></div>
+        <div class="who"><div class="avatar">AW</div><div><b>Amina W.</b><span>FURNITURE STORE · NGONG ROAD</span></div></div>
       </article>
       <article class="tst-card gs-reveal">
         <div class="quote-mark">"</div>
-        <p>I run an online store and my customers are in both cities. The weekly business run means fixed costs I can price around, and the SMS updates mean I stop answering "where is my order?"</p>
-        <div class="who"><div class="avatar">PM</div><div><b>Peter M.</b><span>E-COMMERCE SELLER · NAIROBI</span></div></div>
+        <p>I run an online store and my customers are all over Nairobi. The weekly business run means fixed costs I can price around, and the SMS updates mean I stop answering "where is my order?"</p>
+        <div class="who"><div class="avatar">PM</div><div><b>Peter M.</b><span>E-COMMERCE SELLER · RUIRU</span></div></div>
       </article>
     </div>
   </div>
@@ -742,8 +776,8 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         <div class="fa">Anything that fits a pickup bed and doesn't need a crane: furniture, boxed stock, appliances, sacks of produce, crates, spare parts. If you're unsure, send us a photo on WhatsApp — we'll confirm in minutes.</div>
       </details>
       <details class="faq-item">
-        <summary>How long does Mombasa to Nairobi take?<span class="fx">+</span></summary>
-        <div class="fa">Typically under 9 hours depot-to-depot on the same day. Morning pickups usually arrive in Nairobi the same evening; door delivery happens same day or next morning.</div>
+        <summary>Do you go to Mombasa or outside Nairobi?<span class="fx">+</span></summary>
+        <div class="fa">Not yet. We're starting with Nairobi — anywhere in the metro, Limuru to Kitengela — and opening the Nairobi ↔ Mombasa run next. <a href="mombasa.html" style="color:var(--accent)">Join the Mombasa list</a> and you'll hear the launch date first.</div>
       </details>
       <details class="faq-item">
         <summary>Is my cargo insured while in transit?<span class="fx">+</span></summary>
@@ -751,6 +785,27 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
       </details>
     </div>
     <a class="arrow-link" href="faqs.html">All questions, answered <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ NEXT STOP ============ -->
+<section id="next-stop" aria-labelledby="next-stop-title">
+  <div class="wrap">
+    <div class="next-card gs-reveal">
+      <svg class="next-ring" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M 52.67 24.48 A 22 22 0 1 1 39.52 11.33" stroke="#EEF3F9" stroke-width="1" stroke-linecap="round"/>
+        <path d="M 20 41.5 C 31 49.5, 46 19.5, 53 12" stroke="#FF6B1A" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <div class="next-copy">
+        <div class="eyebrow">Next stop</div>
+        <h2 id="next-stop-title">Nairobi first. <em>Mombasa next.</em></h2>
+        <p>We're building the Nairobi ↔ Mombasa run the same way — one driver, one Champ, a price before we load. Join the list and you get the launch date and opening rates before anyone else.</p>
+      </div>
+      <div class="next-cta">
+        <a class="btn-primary" href="mombasa.html">Join the Mombasa list</a>
+        <span class="mono">NBO ↔ MSA · COMING SOON</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -762,7 +817,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   </svg>
   <div class="wrap">
     <h2>Ready to <em>move?</em></h2>
-    <p>Quote in 30 minutes. Pickup today if you're quick.</p>
+    <p>Your price in a minute. Pickup today if you're quick.</p>
     <div class="cta-row">
       <a class="btn-primary" href="book.html">Book a Shipment</a>
       <a class="btn-whatsapp" href="https://wa.me/254790339935?text=Hi%20Omni%20Cargo%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
@@ -784,7 +839,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
           <img src="assets/logos/omni-symbol-white.svg" alt="" width="34" height="34" loading="lazy">
           <span class="wm">OMNI<small>CARGO</small></span>
         </a>
-        <p>Fast, secure, affordable cargo transportation. Mombasa ↔ Nairobi and anywhere within Nairobi.</p>
+        <p>Fast, secure, affordable cargo transport — anywhere in Nairobi, same day. Mombasa next.</p>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
@@ -799,11 +854,11 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         <a href="book.html">Book a Shipment</a>
         <a href="pricing.html">Pricing &amp; Quotes</a>
         <a href="app.html">App concept ↗</a>
+        <a href="mombasa.html">Mombasa — coming soon</a>
       </div>
       <div class="foot-col">
         <h4>Reach us</h4>
         <span>Enterprise Road, Industrial Area, Nairobi</span>
-        <span>Shimanzi Road, Shimanzi, Mombasa</span>
         <a href="tel:+254790339935">+254 790 339 935</a>
         <a href="mailto:hello@omnicargo.co.ke">hello@omnicargo.co.ke</a>
         <span>Mon–Sat · 07:00–19:00</span>
@@ -811,7 +866,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
     </div>
     <div class="foot-note">
       <span>© 2026 Omni Cargo. All rights reserved.</span>
-      <span>MOMBASA ↔ NAIROBI · <a href="book.html">BOOK A LOAD</a></span>
+      <span>ANYWHERE IN NAIROBI · <a href="book.html">BOOK A LOAD</a></span>
     </div>
   </div>
 </footer>
@@ -857,7 +912,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
   if (STATIC || REDUCED || !window.gsap) {
     // Static/reduced: reveal everything, fully drawn route, final numbers, unpinned layout.
     document.querySelectorAll('.route-card').forEach(c => { c.style.opacity = 1; c.style.visibility = 'visible'; c.style.position = 'relative'; c.style.marginBottom = '40px'; });
-    const km = document.getElementById('kmCount'); if (km) km.textContent = '485';
+    const km = document.getElementById('kmCount'); if (km) km.textContent = '22';
     document.querySelectorAll('.wp').forEach(w => { w.style.fill = '#FF6B1A'; w.style.stroke = '#FF6B1A'; });
     const sp = document.getElementById('route-spacer'), pin = document.getElementById('route-pin');
     if (sp) sp.style.height = 'auto';
@@ -940,7 +995,7 @@ footer{border-top:1px solid var(--hairline);background:#081020;padding:72px 0 34
         motionPath: { path: '#routePath', align: '#routePath', alignOrigin: [0.5, 0.5], autoRotate: 90 },
         duration: D
       }, 0)
-      .to(kmObj, { v: 485, duration: D, onUpdate: () => km.textContent = Math.round(kmObj.v) }, 0);
+      .to(kmObj, { v: 22, duration: D, onUpdate: () => km.textContent = Math.round(kmObj.v) }, 0);
 
     // waypoints ignite as the truck passes (positions ≈ segment fractions of D)
     [['#wp1', 0.05], ['#wp2', 2], ['#wp3', 4], ['#wp4', 6], ['#wp5', 8], ['#wp6', 9.8]].forEach(([id, t]) => {

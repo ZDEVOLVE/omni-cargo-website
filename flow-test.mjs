@@ -24,7 +24,7 @@ console.log('login → home:', await visible('#scr-home') ? 'OK' : 'FAIL');
 // 2. Book flow
 await page.click('.q-tile[data-go="scr-book"]');
 await new Promise(r => setTimeout(r, 350));
-await page.type('#bkFrom', 'Shimanzi Road, Mombasa');
+await page.type('#bkFrom', 'Enterprise Road, Industrial Area');
 await page.type('#bkTo', 'Westlands, Nairobi');
 await page.click('#bkNext1');
 await page.type('#bkCargo', '4 boxes of shop stock');

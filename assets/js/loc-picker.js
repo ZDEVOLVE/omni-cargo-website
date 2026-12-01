@@ -1,32 +1,37 @@
-/* Omni Cargo — location picker.
-   Flow: the person fills the address DETAILS first; then the map drops a pin found from
-   that address (or their current location), which they can drag to the exact spot.
-   Enhances <div class="locpick" data-oc-loc="pickup|delivery"></div>.
-   Requires Leaflet (loaded before this file).
+/* Omni Cargo — location picker (simple, Nairobi-only).
+   One address line per location. Optional: "Pin on map" (finds the address, lets them drag the
+   pin) or "My location". The pin is optional — the quote engine geocodes the typed address with
+   Google Maps if no pin was dropped. Address search is biased to the Nairobi metro box, and a pin
+   dropped outside it is flagged (we move within Nairobi only for now; Mombasa is coming).
+   Enhances <div class="locpick" data-oc-loc="pickup|delivery" data-city="Nairobi"></div>.
+   Leaflet is optional (loaded before this file); without it only the address line renders.
    Public API:
-     window.OCLoc.read(prefix)     -> { address: "<composed>", coords: "lat,lng" | "" }
-     window.OCLoc.complete(prefix) -> true if road + area are filled (min specificity)
-     window.OCLoc.refresh()        -> re-measures any open maps
+     window.OCLoc.read(prefix)          -> { address: "<typed>", coords: "lat,lng" | "" }
+     window.OCLoc.complete(prefix)      -> true once an address of 4+ characters is typed
+     window.OCLoc.inArea(prefix)        -> false only when a pin exists AND sits outside the Nairobi area
+     window.OCLoc.setCity(prefix, city) -> updates the placeholder/hint + map default for that end
+     window.OCLoc.reset()               -> clears pins/maps (after "Book another")
+     window.OCLoc.refresh()             -> re-measures any open maps
 */
 (function () {
   'use strict';
-  if (window.OCLoc || typeof L === 'undefined') { if (!window.OCLoc) window.OCLoc = { read: function () { return { address: '', coords: '' }; }, complete: function () { return false; }, refresh: function () {} }; return; }
+  if (window.OCLoc) return;
+  var hasMap = typeof L !== 'undefined';
 
   var css = [
     '.locpick{margin:4px 0 2px}',
-    '.lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}',
-    '.lp-full{margin-bottom:10px}',
-    '.lp-actions{display:flex;gap:8px;margin:2px 0 10px;flex-wrap:wrap}',
-    '.lp-btn{display:inline-flex;align-items:center;gap:7px;font:600 13.5px "IBM Plex Sans",sans-serif;border-radius:12px;padding:11px 16px;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background-color .2s,transform .2s}',
-    '.lp-btn svg{width:16px;height:16px;flex:none}',
-    '.lp-btn.lp-find{background:var(--accent);color:#081020;border:1px solid var(--accent)}',
-    '.lp-btn.lp-find:hover{transform:translateY(-1px)}',
-    '.lp-btn.lp-geo{background:var(--surface-2);color:var(--text);border:1px solid var(--hairline-hi)}',
-    '.lp-btn.lp-geo:hover{border-color:var(--accent);color:var(--accent)}',
-    '.lp-map{height:210px;border-radius:14px;overflow:hidden;border:1px solid var(--hairline-hi);background:var(--surface-2);z-index:0;margin-bottom:8px}',
-    '.lp-map.lp-hidden{display:none}',
-    '.lp-hint{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--text-faint);margin:2px 2px 12px}',
+    '.lp-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 10px}',
+    '.lp-btn{display:inline-flex;align-items:center;gap:6px;font:500 12.5px "IBM Plex Sans",sans-serif;border-radius:999px;padding:8px 13px;cursor:pointer;white-space:nowrap;background:transparent;color:var(--text-mute);border:1px solid var(--hairline-hi);transition:border-color .2s,color .2s,transform .2s}',
+    '.lp-btn svg{width:14px;height:14px;flex:none}',
+    '.lp-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}',
+    '.lp-btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}',
+    '.lp-btn:active{transform:translateY(0)}',
+    '.lp-btn.lp-on{border-color:var(--accent);color:var(--accent)}',
+    '.lp-hint{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--text-faint)}',
     '.lp-hint.set{color:var(--accent)}',
+    '.lp-hint.bad{color:#FF4D4D}',
+    '.lp-map{height:200px;border-radius:14px;overflow:hidden;border:1px solid var(--hairline-hi);background:var(--surface-2);z-index:0;margin:0 0 10px}',
+    '.lp-map.lp-hidden{display:none}',
     '.lp-busy{opacity:.6;pointer-events:none}',
     '.lp-pin{background:none;border:0}',
     '.leaflet-container{font-family:"IBM Plex Sans",sans-serif}'
@@ -35,12 +40,14 @@
 
   var MAPICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
   var GEOICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
-  var PIN = L.divIcon({
-    className: 'lp-pin', iconSize: [30, 40], iconAnchor: [15, 40],
-    html: '<svg width="30" height="40" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20C24 5.37 18.63 0 12 0z" fill="#FF6B1A" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg>'
-  });
-
-  var KENYA = [0.23, 37.9], DEFAULT_ZOOM = 6;
+  var CITY = {
+    Nairobi: { c: [-1.2921, 36.8219], z: 11, eg: 'e.g. Waiyaki Way, Westlands' },
+    Mombasa: { c: [-4.0435, 39.6682], z: 11, eg: 'e.g. Links Road, Nyali' }   // kept for the corridor relaunch
+  };
+  // Nairobi metro service area (same box as the quote engine): Ngong · Rongai · Kitengela · Athi River ↔ Limuru · Kiambu · Ruiru · Thika
+  var AREA = { south: -1.55, north: -1.00, west: 36.55, east: 37.15 };
+  var OUTSIDE_MSG = 'Outside our Nairobi area for now — we move within Nairobi only. Mombasa is coming.';
+  function inArea(lat, lng) { lat = +lat; lng = +lng; return !isNaN(lat) && !isNaN(lng) && lat >= AREA.south && lat <= AREA.north && lng >= AREA.west && lng <= AREA.east; }
   var pickers = {};
   var el = function (tag, cls, attrs) { var e = document.createElement(tag); if (cls) e.className = cls; if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; };
   var val = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
@@ -48,98 +55,100 @@
   function initOne(container) {
     var prefix = container.getAttribute('data-oc-loc');
     if (!prefix || pickers[prefix]) return;
+    var city = container.getAttribute('data-city') || 'Nairobi';
 
-    // ---- 1) address DETAILS first ----
-    var fRoad = el('input', 'f-input lp-full', { id: prefix + '_road', type: 'text', placeholder: 'Road / street name' });
-    var fArea = el('input', 'f-input lp-full', { id: prefix + '_area', type: 'text', placeholder: 'Area / estate (e.g. Kilimani, Nyali)' });
-    var g1 = el('div', 'lp-grid');
-    var fBld = el('input', 'f-input', { id: prefix + '_building', type: 'text', placeholder: 'Building / estate name' });
-    var fNo = el('input', 'f-input', { id: prefix + '_houseno', type: 'text', placeholder: 'House / flat / door no.' });
-    g1.appendChild(fBld); g1.appendChild(fNo);
-    var fLand = el('input', 'f-input lp-full', { id: prefix + '_landmark', type: 'text', placeholder: 'Nearest landmark (optional)' });
-
-    // ---- 2) actions: drop pin from the address, or use current location ----
-    var actions = el('div', 'lp-actions');
-    var findBtn = el('button', 'lp-btn lp-find', { type: 'button' }); findBtn.innerHTML = MAPICON + '<span>Show on map</span>';
-    var geoBtn = el('button', 'lp-btn lp-geo', { type: 'button' }); geoBtn.innerHTML = GEOICON + '<span>My location</span>';
-    actions.appendChild(findBtn); actions.appendChild(geoBtn);
-
-    // ---- 3) map (hidden until found) + hint ----
+    var fAddr = el('input', 'f-input', { id: prefix + '_addr', type: 'text', autocomplete: 'street-address', placeholder: '' });
+    var tools = el('div', 'lp-tools');
+    var pinBtn = el('button', 'lp-btn', { type: 'button' }); pinBtn.innerHTML = MAPICON + '<span>Pin on map</span>';
+    var geoBtn = el('button', 'lp-btn', { type: 'button' }); geoBtn.innerHTML = GEOICON + '<span>My location</span>';
+    var hint = el('span', 'lp-hint');
     var mapEl = el('div', 'lp-map lp-hidden', { id: 'lpmap_' + prefix });
-    var hint = el('div', 'lp-hint'); hint.textContent = 'Fill the address, then tap “Show on map” to drop the pin — you can drag it to the exact spot.';
     var fCoords = el('input', '', { id: prefix + '_coords', type: 'hidden' });
 
-    container.appendChild(fRoad); container.appendChild(fArea); container.appendChild(g1); container.appendChild(fLand);
-    container.appendChild(actions); container.appendChild(mapEl); container.appendChild(hint); container.appendChild(fCoords);
+    container.appendChild(fAddr);
+    if (hasMap) { tools.appendChild(pinBtn); tools.appendChild(geoBtn); }
+    tools.appendChild(hint);
+    container.appendChild(tools); container.appendChild(mapEl); container.appendChild(fCoords);
 
-    var map = null, marker = null, autoTried = false;
+    var map = null, marker = null;
+    function say(t, cls) { hint.textContent = t; hint.className = 'lp-hint' + (cls === true ? ' set' : cls ? ' ' + cls : ''); }
+    function flagArea(lat, lng) {
+      var ok = inArea(lat, lng);
+      container.classList.toggle('lp-outside', !ok);
+      if (!ok) say(OUTSIDE_MSG, 'bad');
+      return ok;
+    }
+    function setCity(c) {
+      if (CITY[c]) city = c;
+      fAddr.placeholder = 'Street or building, area — ' + CITY[city].eg;
+      if (!fCoords.value) say(hasMap ? 'Pin optional — it makes the quote exact.' : '');
+    }
+    setCity(city);
+
+    var PIN = hasMap ? L.divIcon({ className: 'lp-pin', iconSize: [30, 40], iconAnchor: [15, 40],
+      html: '<svg width="30" height="40" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20C24 5.37 18.63 0 12 0z" fill="#FF6B1A" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg>' }) : null;
 
     function ensureMap() {
       if (map) return map;
-      map = L.map(mapEl, { scrollWheelZoom: false }).setView(KENYA, DEFAULT_ZOOM);
+      var c = CITY[city];
+      map = L.map(mapEl, { scrollWheelZoom: false }).setView(c.c, c.z);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
       map.on('click', function (e) { setPin(e.latlng.lat, e.latlng.lng); });
       return map;
     }
-    function showMap() { ensureMap(); mapEl.classList.remove('lp-hidden'); setTimeout(function () { map.invalidateSize(); }, 60); }
-    function pinDropped() { hint.textContent = 'Pin dropped — drag it to the exact spot if needed.'; hint.className = 'lp-hint set'; }
+    function showMap() { ensureMap(); mapEl.classList.remove('lp-hidden'); pinBtn.classList.add('lp-on'); setTimeout(function () { map.invalidateSize(); }, 60); }
     function setPin(lat, lng, zoom) {
       showMap();
       lat = +lat; lng = +lng;
-      if (marker) { marker.setLatLng([lat, lng]); }
+      if (marker) marker.setLatLng([lat, lng]);
       else {
         marker = L.marker([lat, lng], { draggable: true, icon: PIN, autoPan: true }).addTo(map);
-        marker.on('dragend', function () { var p = marker.getLatLng(); fCoords.value = p.lat.toFixed(6) + ',' + p.lng.toFixed(6); pinDropped(); });
+        marker.on('dragend', function () { var p = marker.getLatLng(); fCoords.value = p.lat.toFixed(6) + ',' + p.lng.toFixed(6); say('Pin set — drag it if it is not exact.', true); flagArea(p.lat, p.lng); });
       }
       fCoords.value = lat.toFixed(6) + ',' + lng.toFixed(6);
       map.setView([lat, lng], zoom || 16);
-      pinDropped();
+      say('Pin set — drag it if it is not exact.', true);
+      flagArea(lat, lng);
     }
-
-    function geoQuery() { return [val(prefix + '_road'), val(prefix + '_area')].filter(Boolean).join(', '); }
-
     function findFromAddress() {
-      var q = geoQuery();
-      if (!q) { showMap(); hint.textContent = 'Add the road and area above first, then tap “Show on map”.'; hint.className = 'lp-hint'; return; }
+      var q = val(prefix + '_addr');
       showMap();
-      findBtn.classList.add('lp-busy'); var saved = findBtn.innerHTML; findBtn.innerHTML = MAPICON + '<span>Finding…</span>';
-      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ke&q=' + encodeURIComponent(q + ', Kenya'))
+      if (!q) { say('Type the address first, or tap the map to drop the pin.'); return; }
+      pinBtn.classList.add('lp-busy');
+      var bias = city === 'Nairobi' ? '&viewbox=' + AREA.west + ',' + AREA.north + ',' + AREA.east + ',' + AREA.south + '&bounded=1' : '';
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ke' + bias + '&q=' + encodeURIComponent(q + ', ' + city + ', Kenya'))
         .then(function (r) { return r.json(); })
         .then(function (list) {
-          findBtn.classList.remove('lp-busy'); findBtn.innerHTML = saved;
-          if (list && list.length) { setPin(list[0].lat, list[0].lon, 16); }
-          else { hint.textContent = 'Couldn’t find that address — tap the map to drop the pin yourself.'; hint.className = 'lp-hint'; }
+          pinBtn.classList.remove('lp-busy');
+          if (list && list.length) setPin(list[0].lat, list[0].lon, 16);
+          else say('Could not find it — tap the map where it is.');
         })
-        .catch(function () { findBtn.classList.remove('lp-busy'); findBtn.innerHTML = saved; hint.textContent = 'Search unavailable — tap the map to drop the pin.'; hint.className = 'lp-hint'; });
+        .catch(function () { pinBtn.classList.remove('lp-busy'); say('Search unavailable — tap the map where it is.'); });
     }
-
-    findBtn.addEventListener('click', findFromAddress);
+    pinBtn.addEventListener('click', findFromAddress);
     geoBtn.addEventListener('click', function () {
-      if (!navigator.geolocation) { showMap(); hint.textContent = 'Location not available — tap the map to drop the pin.'; hint.className = 'lp-hint'; return; }
-      geoBtn.classList.add('lp-busy'); showMap(); hint.textContent = 'Finding your location…'; hint.className = 'lp-hint';
+      if (!navigator.geolocation) { showMap(); say('Location not available — tap the map instead.'); return; }
+      geoBtn.classList.add('lp-busy'); showMap(); say('Finding you…');
       navigator.geolocation.getCurrentPosition(
         function (pos) { geoBtn.classList.remove('lp-busy'); setPin(pos.coords.latitude, pos.coords.longitude, 17); },
-        function () { geoBtn.classList.remove('lp-busy'); hint.textContent = 'Couldn’t get your location — tap the map to drop the pin.'; hint.className = 'lp-hint'; },
+        function () { geoBtn.classList.remove('lp-busy'); say('Could not get your location — tap the map instead.'); },
         { enableHighAccuracy: true, timeout: 9000 }
       );
     });
 
-    // once the road + area are filled and they move on, auto-drop the pin from the address
-    fArea.addEventListener('blur', function () {
-      if (!autoTried && !fCoords.value && val(prefix + '_road') && val(prefix + '_area')) { autoTried = true; findFromAddress(); }
-    });
-
-    pickers[prefix] = { refresh: function () { try { if (map) map.invalidateSize(); } catch (e) {} } };
+    pickers[prefix] = {
+      setCity: setCity,
+      refresh: function () { try { if (map) map.invalidateSize(); } catch (e) {} },
+      reset: function () { fCoords.value = ''; container.classList.remove('lp-outside'); if (marker && map) { map.removeLayer(marker); marker = null; } mapEl.classList.add('lp-hidden'); pinBtn.classList.remove('lp-on'); setCity(city); }
+    };
   }
 
   window.OCLoc = {
-    read: function (prefix) {
-      var parts = [val(prefix + '_houseno'), val(prefix + '_building'), val(prefix + '_road'), val(prefix + '_area')].filter(Boolean);
-      var addr = parts.join(', ');
-      var lm = val(prefix + '_landmark'); if (lm) addr += (addr ? ' ' : '') + '(near ' + lm + ')';
-      return { address: addr, coords: val(prefix + '_coords') };
-    },
-    complete: function (prefix) { return !!(val(prefix + '_road') && val(prefix + '_area')); },
+    read: function (prefix) { return { address: val(prefix + '_addr'), coords: val(prefix + '_coords') }; },
+    complete: function (prefix) { return val(prefix + '_addr').length >= 4; },
+    inArea: function (prefix) { var c = val(prefix + '_coords'); if (!c) return true; var p = c.split(','); return inArea(p[0], p[1]); },
+    setCity: function (prefix, city) { if (pickers[prefix]) pickers[prefix].setCity(city); },
+    reset: function () { Object.keys(pickers).forEach(function (k) { pickers[k].reset(); }); },
     refresh: function () { Object.keys(pickers).forEach(function (k) { pickers[k].refresh(); }); }
   };
 

@@ -5,7 +5,7 @@ import { join, extname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const PORT = 3010;
+const PORT = Number(process.env.PORT) || 3010;
 
 const MIME = {
   '.html': 'text/html',
